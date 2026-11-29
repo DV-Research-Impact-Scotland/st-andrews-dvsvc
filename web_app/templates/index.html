@@ -1,6 +1,8 @@
+<html lang="en-GB">
 <head><link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+<title>DASAD List View</title>
 </head>
-<body>
+<body lang="en-GB">
 <button class="esc" onclick="
   window.open('http://google.com', '_newtab');
   window.location.replace('http://google.com');
@@ -8,7 +10,6 @@
 
 <a href="{{ url_for('map_view', location=loc, distance=dist)}}"><button>Map View</button></a>
 <a href="{{ url_for('all_charity_list', page=1)}}"><button>All Charities</button></a>
-{{err}}
 {% if err=="True" %}
 <script>alert("Not accepted location, redicrecting to main list view")</script>
 {% endif %}
@@ -39,9 +40,10 @@
 <ul class='result'>
   {% if err == "False" and dist and dist != "Distance" %}
   {% for c in charities %}
-    <li onclick="location.href={{url_for('charity_page',index=c[0])}};", class="card"><div>
-                <h3>{{c[1]}}</h3>
-                <a href='{{c[3]}}'> {{c[3]}} </a>
+    <li class="card">
+    <button onclick="location.href='{{url_for('charity_page',index=c[0])}}';", class="card_button",  tabindex="0">
+    <div>
+                <h2>{{c[1]}}</h2>
                 <br>
                 <br>
                {{c[2]}}, {{'%0.2f'|format(c[5]/1000 |float)}}km away
@@ -49,23 +51,42 @@
                 <br>
                {{c[4]}}
                 <br>
-
+                <br>
+                <br>
+                <br>
+                <a href='{{c[3]}}'> {{c[3]}} </a>
+                <br>
+                <br>
+                <br>
+                <br>
                 </div>
+       </a>
+    </button>
     </li>
   {% endfor %}
 
 
   {% else %}
     {% for c in charities %}
-      <li onclick="location.href='{{url_for('charity_page',index=c[0])}}';", class="card"><div >
-              <h3>{{c[1]}}</h3>
-              <a href='{{c[2]}}'> {{c[2]}} </a>
+      <li class="card">
+      <button onclick="location.href='{{url_for('charity_page',index=c[0])}}';", class="card_button", tabindex="0">
+        <div>
+              <h2>{{c[1]}}</h2>
+              
               <br>
               <br>
               {{c[3]}}
               <br>
+              <br>
+              <br>
+              <br>
+              <a class="link", href='{{c[2]}}'> {{c[2]}} </a>
+              <br>
+              <br>
+              <br>
 
               </div>
+      </button>
       </li>
   {% endfor %}
 {% endif %}
@@ -89,3 +110,4 @@
 </ul> 
   </div>
 </body>
+</html>

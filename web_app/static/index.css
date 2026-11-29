@@ -39,10 +39,8 @@ body{
 .popup-link:hover{color: red;}
 
 .card{
-  background-color: 
-white;
   border-radius: 10px;
-  margin: 10px;
+  margin: 50px;
   padding: 10px;
   box-sizing: border-box;
   border-style: solid;
@@ -50,7 +48,55 @@ white;
   border-radius: 10px;
 }
 
+
+.card :focus {
+  background-color: lightgray;
+}
+
+.card :hover {
+  background-color: lightgray;
+}
+
+.card_button:hover {
+  background-color: lightgray;
+}
+
+.card_button{
+  background-color: transparent;
+  width: 100%;
+}
+
+.link:hover {
+  background-color: darkgray;
+}
+
+
 .esc{
   background-color: red;
-  width:100%
+  width:100%;
+  font-size: large;
+}
+
+.esc:hover{
+  background-color: lightcoral;
+}
+
+.esc:focus{
+  background-color: lightcoral;
+}
+
+button{
+  border-style: solid;
+  border-radius: 10px;
+  min-width: 100px;
+  min-height: 50px;
+  font-size: medium;
+}
+
+button:hover{
+  background-color: grey;
+}
+
+button:focus{
+  background-color: grey;
 }

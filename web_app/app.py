@@ -65,7 +65,6 @@ def location_filter(loc="Postcode", dist="Distance"):
 @app.route("/all/<page>")
 @app.route("/all/<page>/<err>")
 def all_charity_list(page, location="Postcode", distance="Distance", current_dist=0, err="False"): #current_dist to match search_charity_list
-    print(err)
     # Have to requery database for each page - see if can avoid this, consider using cookies or session?
     charity_list = queries.get_all_charities()
     page = int(page)

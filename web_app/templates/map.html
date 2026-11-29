@@ -1,3 +1,4 @@
+<html lang="en-GB">
 <head><link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
@@ -12,6 +13,7 @@
             const allCharitiesURL = {{ url_for("get_all_charity_info")|tojson }}
             const SCRIPT_ROOT = {{ request.script_root|tojson}}
         </script>
+<title>DASAD Map View</title>
 
 </head>
 <body>
@@ -53,3 +55,5 @@ const dist="{{dist}}";
 </script>
  <script src="{{ url_for('static', filename='exampleMap.js') }}"></script>
 </body>
+
+</html>
