@@ -55,10 +55,11 @@ function addCharitiesToMap(data){
     currentMarkerGroup.clearLayers()
     let charityMarkers = L.markerClusterGroup();
     for (let d of data) {
-        console.log(d)
+        //console.log(d)
         if (d.latitude && d.longitude) {
             // add circle marker for service - may be nice to change to zone marker is possible
-            let m = new L.CircleMarker([d.latitude, d.longitude], {radius:25, color:"#FF0000", fillColor:"#FF0000"})
+            bounds = [[d.bounds[0], d.bounds[2]], [d.bounds[1], d.bounds[3]]]
+            let m = new L.Rectangle(bounds, {color:"#c800ff", fillColor:"#c800ff", fillOpacity:0.1})
             charityMarkers.addLayer(m)
             // add card pop up with description. Only include distance is searched
             let dist = "distance" in d ? `<br> ${(d.distance/1000).toFixed(2)}km away`: ''
@@ -83,6 +84,27 @@ function addCharitiesToMap(data){
     map.addLayer(currentMarkerGroup)  
 }
 
+// make rectangles clusterable
+
+// Source - https://stackoverflow.com/a/45813585
+// Posted by ghybs
+// Retrieved 2026-12-01, License - CC BY-SA 3.0
+
+// Compute a polygon "center", use your favourite algorithm (centroid, etc.)
+L.Polygon.addInitHook(function() {
+  this._latlng = this._bounds.getCenter();
+});
+
+// Provide getLatLng and setLatLng methods for
+// Leaflet.markercluster to be able to cluster polygons.
+L.Polygon.include({
+  getLatLng: function() {
+    return this._latlng;
+  },
+  setLatLng: function() {} // Dummy method.
+});
+
+
 // add map
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
@@ -92,8 +114,6 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 // add all charities onto map originally
 //const formData = new FormData(form);
 
-console.log(loc)
-console.log(dist)
 if (loc == "Postcode" || dist == "Distance"){
   fetch(allCharitiesURL).then(resp => resp.json()).then(d => {charitiesToShow = d; addCharitiesToMap(d)}) 
 } else {

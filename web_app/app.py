@@ -21,10 +21,10 @@ def get_coordinates(location: str):
       conv = geocode(f"{location}, UK", exactly_one=True)
       if conv is not None:
          return [conv.address, conv.latitude, conv.longitude]
-      return [None, None, None]
+      return [None, None, None, None]
     except Exception as e:
       print(f"Error: {e}")
-      return [None, None, None]
+      return [None, None, None, None]
 
 """
 Takes in postcode and distance from form, and obtains list of charities in that distance, or nearest reasonable distance
@@ -75,7 +75,7 @@ def all_charity_list(page, location="Postcode", distance="Distance", current_dis
 """ Paginates search result for location and distance"""
 @app.route("/<location>/<distance>/<current_dist>/<page>")
 def search_charity_list(page, location, distance, current_dist):
-    address, lat, long = get_coordinates(location)
+    address, lat, long  = get_coordinates(location)
     # As in all_charity_list, have to requery database each time - limit to only values needed?
     if address is None:
         charity_list = []
@@ -130,7 +130,7 @@ def all_map():
 """Returns list of all charitys for map view"""
 @app.route("/mapApi/all",  methods = ['GET'])
 def get_all_charity_info():
-    return list(map(lambda x: {"charity_id": x[0], "charity_name": x[1], "location_name": x[2], "latitude": x[3], "longitude": x[4], "url": x[5], "summary": x[6]},  queries.get_all_locations()))
+    return list(map(lambda x: {"charity_id": x[0], "charity_name": x[1], "location_name": x[2], "latitude": x[3], "longitude": x[4], "url": x[5], "summary": x[6], "bounds":[x[7], x[8], x[9], x[10]]},  queries.get_all_locations()))
 
 """Returns list of charities within search radius from form"""
 @app.route("/mapApi/loc", methods = ['POST', 'GET'])
@@ -148,5 +148,5 @@ def get_filtered_locations():
             while nearby == [] and current_dist < UK_LENGTH:
                 current_dist = current_dist + 50
                 nearby = queries.get_locations(lat, long, int(current_dist))
-        
-        return {"actual_dist": current_dist, "charities": list(map(lambda x: {"charity_id": x[0], "charity_name": x[1], "location_name": x[2],  "url": x[3], "summary": x[4], "distance": x[5], "latitude": x[6], "longitude": x[7]},  nearby))}
+    
+        return {"actual_dist": current_dist, "charities": list(map(lambda x: {"charity_id": x[0], "charity_name": x[1], "location_name": x[2],  "url": x[3], "summary": x[4], "distance": x[5], "latitude": x[6], "longitude": x[7], "bounds":[x[8], x[9], x[10], x[11]]},  nearby))}

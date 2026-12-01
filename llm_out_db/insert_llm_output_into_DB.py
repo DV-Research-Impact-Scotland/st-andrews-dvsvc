@@ -32,7 +32,7 @@ def convertLocation(loc: str):
    try:
       conv = geocode(f"{loc}, UK", exactly_one=True)
       if conv is not None:
-         return conv.latitude, conv.longitude
+         return conv.latitude, conv.longitude, conv.raw["boundingbox"][0], conv.raw["boundingbox"][1], conv.raw["boundingbox"][2], conv.raw["boundingbox"][3]
       return None, None
    except Exception as e:
       print(f"Error: {e}")
@@ -104,11 +104,11 @@ if __name__ == "__main__":
                         if l not in all_locs:
                            all_locs.append(l)
                            #converts string to latitude/longitude coordinations, with rate limiting
-                           lat, long = convertLocation(l)
+                           lat, long, lat_min, lat_max, long_min, long_max = convertLocation(l)
 
                            with conn:
                               if lat is not None and long is not None:
-                                 accessors.insert_location(conn, len(all_locs) - 1,  str(l).strip(), lat, long)
+                                 accessors.insert_location(conn, len(all_locs) - 1,  str(l).strip(), lat, long, lat_min, lat_max, long_min, long_max)
                               else:
                                  accessors.insert_location_no_coords(conn, len(all_locs) -1, str(l).strip())
 
