@@ -63,7 +63,7 @@ function addCharitiesToMap(data){
             charityMarkers.addLayer(m)
             // add card pop up with description. Only include distance is searched
             let dist = "distance" in d ? `<br> ${(d.distance/1000).toFixed(2)}km away`: ''
-            m.bindPopup(`<div onclick="location.href='${SCRIPT_ROOT}/charity/${d.charity_id}';" style="cursor: pointer;">
+            m.bindPopup(`<div onclick="location.href='${SCRIPT_ROOT}/charity/${d.charity_id}';" class='popup'">
                 <h3>${d.charity_name}</h3>
                 <a href='${d.url}' class="popup-link"> ${d.url} </a>
                 <br>
