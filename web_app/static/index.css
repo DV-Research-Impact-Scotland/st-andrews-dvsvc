@@ -121,3 +121,7 @@ button:focus{
   color: red;
 border: 2px solid black;
 }
+
+.legend_text{
+  background-color: white;
+}

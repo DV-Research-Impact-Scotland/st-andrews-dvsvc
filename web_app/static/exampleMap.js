@@ -85,7 +85,6 @@ function addCharitiesToMap(data){
 }
 
 // make rectangles clusterable
-
 // Source - https://stackoverflow.com/a/45813585
 // Posted by ghybs
 // Retrieved 2026-12-01, License - CC BY-SA 3.0
@@ -104,6 +103,7 @@ L.Polygon.include({
   setLatLng: function() {} // Dummy method.
 });
 
+// end copied section
 
 // add map
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -120,3 +120,28 @@ if (loc == "Postcode" || dist == "Distance"){
   sendLocation()
 }
 
+// add legend
+let legendIsOpen = false;
+
+function openLegend(){
+  if (legendIsOpen){
+    legendIsOpen = false;
+    document.getElementById("legend_button").innerHTML="Show Legend"
+    document.getElementById("legend_text").style.display = "none";
+  } else {
+    legendIsOpen = true;
+    document.getElementById("legend_button").innerHTML="Hide Legend"
+    document.getElementById("legend_text").style.display = "flex";
+  }
+}
+
+var legend = L.control();
+legend.onAdd = function(map){
+  const lDiv = L.DomUtil.create('div');
+  lDiv.innerHTML = "<button onclick='openLegend()' id='legend_button'>Show Legend</button> <div id='legend_text' class='legend_text', style='display:none'> Purple boxes: charity service areas <br> Circles with numbers: groupings of charity services, zoom in and they will separate <br> Blue pin: location you searched, <br> Blue circle : search radius </div>"
+  return lDiv;
+};
+
+
+
+legend.addTo(map);
