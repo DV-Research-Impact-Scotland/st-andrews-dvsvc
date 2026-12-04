@@ -1,0 +1,45 @@
+<html lang="en-GB">
+<head><link rel="stylesheet" href="{{url_for('static', filename='index.css')}}">
+<title>DASAD Charity {{charity_name}}</title>
+</head>
+<body lang="en-GB"> 
+<button class="esc" onclick="
+  window.open('http://google.com', '_newtab');
+  window.location.replace('http://google.com');
+">Quick Exit</button>
+<h1>{{charity_name}}</h1>
+
+<div>
+        <a href='{{url}}'> {{url}} </a>
+        <br>
+        <br>
+        {{summary}}
+        <br>
+        <br>
+        Charity Number: {{charity_num}}
+</div>
+
+<h2>Services</h2>
+<ul class=result>
+
+    {% for s in service_list %}
+        <li>
+                <div class="card">
+                    {{s[1]}}
+                    <br>
+                    <br>
+                    {{",".join(s[4])}}
+                    <br>
+                    {{",".join(s[2])}}
+                    <br>
+                    {{",".join(s[3])}}
+                    <br>
+                    <br>
+                </div>
+                <br>
+                </li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>

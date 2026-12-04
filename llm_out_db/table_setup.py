@@ -98,7 +98,11 @@ def create_location_table( conn: psycopg2.extensions.connection):
          location_id INT PRIMARY KEY,
          name VARCHAR({MAX_STR_LENGTH}),
          latitude VARCHAR({MAX_STR_LENGTH}),
-         longitude VARCHAR({MAX_STR_LENGTH})
+         longitude VARCHAR({MAX_STR_LENGTH}),
+         lat_min VARCHAR({MAX_STR_LENGTH}),
+         lat_max VARCHAR({MAX_STR_LENGTH}),
+         long_min VARCHAR({MAX_STR_LENGTH}),
+         long_max VARCHAR({MAX_STR_LENGTH})
         );""")
 
         conn.commit()

@@ -125,17 +125,25 @@ def insert_location(
     location_id: int,
     name: str,
     lat: str,
-    long: str
+    long: str,
+    lat_min: str,
+    lat_max: str,
+    long_min: str,
+    long_max: str
 ):
     
     with conn.cursor() as cursor:
         cursor.execute(
-            "insert into location (location_id, name, latitude, longitude) values (%s, %s, %s, %s)",
+            "insert into location (location_id, name, latitude, longitude, lat_min, lat_max, long_min, long_max) values (%s, %s, %s, %s, %s, %s, %s, %s)",
             (
                 location_id,
                 name,
                 lat,
-                long
+                long,
+                lat_min,
+                lat_max,
+                long_min,
+                long_max
             ),
         )
 
@@ -153,7 +161,7 @@ def insert_location_no_coords(
     
     with conn.cursor() as cursor:
         cursor.execute(
-            "insert into location (location_id, name, latitude, longitude) values (%s, %s, NULL, NULL)",
+            "insert into location (location_id, name, latitude, longitude) values (%s, %s, NULL, NULL, NULL, NULL, NULL, NULL)",
             (
                 location_id,
                 name,     

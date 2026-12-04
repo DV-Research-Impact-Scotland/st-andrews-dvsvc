@@ -1,6 +1,19 @@
+<html lang="en-GB">
 <head><link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+<title>DASAD List View</title>
 </head>
-<body>
+<body lang="en-GB">
+<button class="esc" onclick="
+  window.open('http://google.com', '_newtab');
+  window.location.replace('http://google.com');
+">Quick Exit</button>
+
+<a href="{{ url_for('map_view', location=loc, distance=dist)}}"><button>Map View</button></a>
+<a href="{{ url_for('all_charity_list', page=1)}}"><button>All Charities</button></a>
+{% if err=="True" %}
+<script>alert("Not accepted location, redicrecting to main list view")</script>
+{% endif %}
+
 <h1> Enter Location</h1>
 <form method="post", action="{{url_for('location_filter')}}">
        Postcode:
@@ -8,14 +21,14 @@
        <!-- Used to prevent injection attacks in this search-->
        <input required type="search" name="loc"
                placeholder={{loc}}
-               value="{{ request.form['loc'] }}"
+               value="{{loc}}"
                pattern="^([Gg][Ii][Rr] 0[Aa]{2})|((([A-Za-z][0-9]{1,2})|(([A-Za-z][A-Ha-hJ-Yj-y][0-9]{1,2})|(([AZa-z][0-9][A-Za-z])|([A-Za-z][A-Ha-hJ-Yj-y][0-9]?[A-Za-z])))) [0-9][A-Za-z]{2})$"></input>
        <br>
        <br>
        distance:
         <input required type="number" name="dist"
                placeholder={{dist}}
-               value="{{ request.form['dist'] }}"
+               value="{{dist}}"
                min = 0 
                max = 1000></input>
        km
@@ -24,8 +37,77 @@
         <button type="submit" >Submit</button>
 </form>
 <!--Appends results to page, only if there is results. |safe, marks the result string as safe (string built in app.py)-->
-{% if result%}
-  <div>{{result|safe}}</div>
+<ul class='result'>
+  {% if err == "False" and dist and dist != "Distance" %}
+  {% for c in charities %}
+    <li class="card">
+    <button onclick="location.href='{{url_for('charity_page',index=c[0])}}';", class="card_button",  tabindex="0">
+    <div>
+                <h2>{{c[1]}}</h2>
+                <br>
+                <br>
+               {{c[2]}}, {{'%0.2f'|format(c[5]/1000 |float)}}km away
+                <br>
+                <br>
+               {{c[4]}}
+                <br>
+                <br>
+                <br>
+                <br>
+                <a href='{{c[3]}}'> {{c[3]}} </a>
+                <br>
+                <br>
+                <br>
+                <br>
+                </div>
+       </a>
+    </button>
+    </li>
+  {% endfor %}
+
+
+  {% else %}
+    {% for c in charities %}
+      <li class="card">
+      <button onclick="location.href='{{url_for('charity_page',index=c[0])}}';", class="card_button", tabindex="0">
+        <div>
+              <h2>{{c[1]}}</h2>
+              
+              <br>
+              <br>
+              {{c[3]}}
+              <br>
+              <br>
+              <br>
+              <br>
+              <a class="link", href='{{c[2]}}'> {{c[2]}} </a>
+              <br>
+              <br>
+              <br>
+
+              </div>
+      </button>
+      </li>
+  {% endfor %}
+{% endif %}
+</ul>
+
+<div>
+<ul class='pagination'>
+  {% for p in range(1, num_pages + 1) %}
+{% if p == curr_page %}
+  <li><u>{{p}}</u></li>
+{% else %}
+    {% if func == "search_charity_list" %}
+      <li><a href={{url_for(func, page=p, location=loc, distance=dist, current_dist=current_dist)}}>{{p}}</a></li>
+    {% else %}
+      <li><a href={{url_for(func, page=p)}}>{{p}}</a></li>
+    {% endif %}
+
 {% endif %}
 
+{% endfor %}
+</ul> 
+  </div>
 </body>
+</html>
