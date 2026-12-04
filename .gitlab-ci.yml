@@ -12,7 +12,7 @@ stages:
   before_script:
     - !reference [.ssh_with_passphrase, before_script]
   script:
-    - cp web_app/.env-template web_app/.env
+    - cp web_app/.env_template web_app/.env
     - sed -i "s/DB_NAME_HERE/${DB_NAME}/g" web_app/.env
     - sed -i "s/DB_USER_HERE/${DB_USER}/g" web_app/.env
     - sed -i "s/DB_PW_HERE/${DB_PASSWORD}/g" web_app/.env
