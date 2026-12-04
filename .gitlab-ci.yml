@@ -1,5 +1,4 @@
 include:
-- template: DAST.gitlab-ci.yml
 - project: 'ResComp/gitlab-ci-includes'
   file:
   - ssh.yml
