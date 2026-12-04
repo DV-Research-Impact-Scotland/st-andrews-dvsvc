@@ -23,5 +23,5 @@ deploy-test:
   extends: .deploy
   environment:
     name: Test
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main"
+#  rules:
+#    - if: $CI_COMMIT_BRANCH == "main"
