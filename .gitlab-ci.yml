@@ -17,7 +17,7 @@ stages:
     - sed -i "s/DB_USER_HERE/$DB_USER/g" web_app/.env
     - sed -i "s/DB_PW_HERE/$DB_PASSWORD/g" web_app/.env
     - sed -i "s/localhost/$DB_HOST/g" web_app/.env
-    - echo $SSH_USER@SSH_SERVER:$DEPLOY_PATH
+    - echo $SSH_USER@$SSH_SERVER:$DEPLOY_PATH
     - scp -r web_app $SSH_USER@$SSH_SERVER:$DEPLOY_PATH
 
 deploy-test:
