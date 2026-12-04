@@ -1,0 +1,28 @@
+include:
+- template: DAST.gitlab-ci.yml
+- project: 'ResComp/gitlab-ci-includes'
+  file:
+  - ssh.yml
+
+stages:
+  - deploy
+
+.deploy:
+  stage: deploy
+  image: debian:bookworm-slim
+  before_script:
+    - !reference [.ssh_with_passphrase, before_script]
+  script:
+    - cp web_app/.env-template web_app/.env
+    - sed -i "s/DB_NAME_HERE/${DB_NAME}/g" web_app/.env
+    - sed -i "s/DB_USER_HERE/${DB_USER}/g" web_app/.env
+    - sed -i "s/DB_PW_HERE/${DB_PASSWORD}/g" web_app/.env
+    - sed -i "s/localhost/${DB_HOST}/g" web_app/.env
+    - scp -r web_app ${SSH_USER}@${SSH_SERVER}:${DEPLOY_PATH}
+
+deploy-test:
+  extends: .deploy
+  environment:
+    name: Test
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
